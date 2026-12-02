@@ -16,6 +16,12 @@ Mengurutkan Nilai Mahasiswwa dengan Selection Sort Iteratif vs Rekursif.
 ## 3. Deskripsi Studi Kasus
 Program ini dibuat untuk mengurutkan data nilai mahasiswa secara menaik (ascending) menggunakan algoritma Selection Sort dalam dua pendekatan, yaitu versi iteratif dan versi rekursif. Tujuannya adalah membandingkan waktu eksekusi (running time) dari kedua pendekatan tersebut dengan berbagai ukuran data masukan sejumlah n data. Dengan demikian, program membantu mempermudah analisis efisiensi dan kompleksitas algoritma pengurutan nilai mahasiswa secara langsung.
 
+**Dataset:**
+Sumber: Data simulasi (dibangkitkan secara acak oleh program pada rentang nilai `0–100`).
+Jumlah data: Variasi ukuran masukan n.
+Kolom: Nilai (bilangan bulat `0-100`).
+
+
 ## 4. Deskripsi Dua Algoritma
 ### 4.1 Versi Iteratif
 Penjelasan singkat + potongan kode/pseudocode.
