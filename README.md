@@ -9,12 +9,12 @@ Mengurutkan Nilai Mahasiswwa dengan Selection Sort Iteratif vs Rekursif.
 ## 2. Anggota Kelompok
 | NIM | Nama Lengkap | Kontribusi |
 |108082500030|Faiz Haidar Al Faruqi|---|
-|10808250007 |Muhammad Faiz Dwi Riskha Kertanegara|---|
+|108082530007|Muhammad Faiz Dwi Riskha Kertanegara|---|
 |108082500008|Raihan Dwi Fatturrahman|---|
 |108082500032|Moch Hazzel Saputra Yachya|---|
 
 ## 3. Deskripsi Studi Kasus
-Jelaskan masalahnya, dataset yang dipakai (sumber, jumlah data, kolom), dan fitur aplikasi.
+Program ini dibuat untuk mengurutkan data nilai mahasiswa secara menaik (ascending) menggunakan algoritma Selection Sort dalam dua pendekatan, yaitu versi iteratif dan versi rekursif. Tujuannya adalah membandingkan waktu eksekusi (running time) dari kedua pendekatan tersebut dengan berbagai ukuran data masukan sejumlah n data. Dengan demikian, program membantu mempermudah analisis efisiensi dan kompleksitas algoritma pengurutan nilai mahasiswa secara langsung.
 
 ## 4. Deskripsi Dua Algoritma
 ### 4.1 Versi Iteratif
