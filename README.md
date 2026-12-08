@@ -24,13 +24,44 @@ Kolom: Nilai (bilangan bulat `0-100`).
 
 ## 4. Deskripsi Dua Algoritma
 ### 4.1 Versi Iteratif
-Penjelasan singkat + potongan kode/pseudocode.
+Selection Sort iteratif merupakan algoritma pengurutan yang menggunakan perulangan (looping) untuk mencari nilai terkecil dari bagian array yang belum terurut. Nilai terkecil tersebut kemudian ditukar dengan elemen pada posisi awal bagian yang belum terurut. Proses ini dilakukan secara berulang hingga seluruh data nilai mahasiswa tersusun secara menaik (ascending).
+Potongan kode:
+function versiIteratif(data) {
+  const arr = data.slice();
+  for (let i = 0; i < arr.length - 1; i++) {
+    let minIdx = i;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[j] < arr[minIdx]) minIdx = j;
+    }
+    const tmp = arr[i];
+    arr[i] = arr[minIdx];
+    arr[minIdx] = tmp;
+  }
+  return arr;
+}
 
 ### 4.2 Versi Rekursif
-Penjelasan singkat + potongan kode/pseudocode. Sebutkan **base case** dan **recursive case**.
+Selection Sort rekursif merupakan algoritma pengurutan yang menggunakan pemanggilan fungsi secara berulang (recursion) untuk mengurutkan data. Cara kerjanya hampir sama dengan versi iteratif, yaitu mencari nilai terkecil dari bagian array yang belum terurut, kemudian menukarnya dengan elemen pada posisi awal. Perbedaannya terletak pada penggunaan pemanggilan fungsi kembali untuk melanjutkan proses pengurutan ke posisi berikutnya.
+Potongan kode:
+function versiRekursif(data, i = 0, arr = data.slice()) {
+  if (i >= arr.length - 1) return arr;
+
+  let minIdx = i;
+  for (let j = i + 1; j < arr.length; j++) {
+    if (arr[j] < arr[minIdx]) minIdx = j;
+  }
+  const tmp = arr[i];
+  arr[i] = arr[minIdx];
+  arr[minIdx] = tmp;
+
+  return versiRekursif(data, i + 1, arr);
+}
+
+Base case: Kondisi berhenti terdapat pada pernyataan if (i >= arr.length - 1) return arr;. Artinya, proses rekursi akan berhenti ketika indeks sudah mencapai elemen terakhir karena seluruh data telah selesai diurutkan.
+Recursive case: Kondisi rekursif terjadi ketika indeks belum mencapai elemen terakhir. Fungsi akan mencari nilai terkecil, melakukan pertukaran posisi, kemudian memanggil dirinya sendiri dengan indeks i + 1 untuk melanjutkan pengurutan.
 
 ### 4.3 Alasan Pemilihan
-Kenapa algoritma ini cocok untuk studi kasus kalian?
+Algoritma Selection Sort dipilih karena memiliki cara kerja yang sederhana dan mudah dipahami, sehingga cocok digunakan untuk mempelajari serta menganalisis kompleksitas algoritma pengurutan. Algoritma ini juga memiliki dua pendekatan implementasi, yaitu iteratif dan rekursif, yang memungkinkan kelompok kami membandingkan perbedaan waktu eksekusi dan penggunaan memori dari kedua pendekatan tersebut. Studi kasus pengurutan nilai mahasiswa dipilih karena data nilai berupa bilangan yang dapat diurutkan secara menaik (ascending). Selain itu, jumlah data dapat divariasikan untuk mengetahui bagaimana pertambahan ukuran masukan memengaruhi kinerja algoritma. Dengan demikian, melalui studi kasus ini, kelompok kami dapat memahami perbedaan pendekatan iteratif dan rekursif serta menganalisis efisiensi keduanya berdasarkan hasil pengujian.
 
 ## 5. Cara Menjalankan Aplikasi
 ```bash
