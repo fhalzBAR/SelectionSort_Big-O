@@ -47,7 +47,7 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
     <div class="row">
       <button id="run" type="button">Jalankan pengukuran</button>
       <button id="copy" class="alt" type="button" disabled>Salin tabel (Markdown)</button>
-      <span class="status" id="status" role="status">Algoritma contoh: menjumlahkan elemen array (O(n)).</span>
+      <span class="status" id="status" role="status">Algoritma : Selection sort - mengurutkan nilai mahasiswa (O(n²)).</span>
     </div>
     <p class="note">Yang diukur hanya proses algoritma dengan <code>performance.now()</code>, diulang beberapa kali lalu dirata-rata. Data dibuat ulang untuk setiap n, dan dipakai sama untuk kedua versi supaya adil.</p>
   </section>
@@ -127,15 +127,32 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
     gambar();
   }
 
+  function arraySama(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b)) return a === b;
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) return false;
+    }
+    return true;
+  }
+
   $("run").onclick = async () => {
     $("run").disabled = true; $("copy").disabled = true; hasil = [];
     for (const n of UKURAN_N) {
       $("status").textContent = `Mengukur n = ${n.toLocaleString("id-ID")}…`;
       await new Promise(r => setTimeout(r, 30));
       const data = buatData(n);
-      if (versiIteratif(data) !== versiRekursif(data)) { $("status").textContent = `Hasil iteratif dan rekursif BERBEDA pada n = ${n}. Periksa algoritmamu.`; $("run").disabled = false; return; }
-      try { hasil.push({ n, it: ukur(versiIteratif, data), rek: ukur(versiRekursif, data) }); }
-      catch (e) { $("status").textContent = `Gagal pada n = ${n}: ${e.message}. Rekursi terlalu dalam? Kurangi n atau ubah rekursinya.`; break; }
+      if (!arraySama(versiIteratif(data), versiRekursif(data))) {
+        $("status").textContent = `Hasil iteratif dan rekursif BERBEDA pada n = ${n}. Periksa algoritmamu.`;
+        $("run").disabled = false;
+        return;
+      }
+      try { 
+        hasil.push({ n, it: ukur(versiIteratif, data), rek: ukur(versiRekursif, data) }); 
+      } catch (e) { 
+        $("status").textContent = `Gagal pada n = ${n}: ${e.message}. Rekursi terlalu dalam? Kurangi n atau ubah rekursinya.`; 
+        break; 
+      }
       tampil();
     }
     $("status").textContent = `Selesai: ${hasil.length} ukuran n diukur, masing-masing diulang ${ULANG} kali. Hasil iteratif dan rekursif sama ✓`;

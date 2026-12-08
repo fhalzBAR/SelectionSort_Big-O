@@ -1,7 +1,5 @@
 // =====================================================================
-//  GANTI BAGIAN INI dengan algoritma dari nomor studi kasus kelompokmu.
-//  Contoh di bawah: menjumlahkan semua elemen array (O(n)).
-//  Dilarang memakai fungsi bawaan seperti Array.sort(), indexOf(), dll.
+//  Algoritma Selection Sort (Iteratif vs Rekursif)
 // =====================================================================
 
 // Versi ITERATIF
@@ -19,7 +17,7 @@ function versiIteratif(data) {
   return arr;
 }
 
-// Versi REKURSIF (bagi dua supaya kedalaman rekursi hanya log n, aman dari stack overflow)
+// Versi REKURSIF
 function versiRekursif(data, i = 0, arr = data.slice()) {
   if (i >= arr.length - 1) return arr;
 
@@ -34,14 +32,29 @@ function versiRekursif(data, i = 0, arr = data.slice()) {
   return versiRekursif(data, i + 1, arr);
 }
 
-// Membuat data uji berukuran n. Ganti dengan data dari dataset kalian.
+// Isi data array
+// Ganti data = "acak" | "terurut" | "terbalik" sesuai kebutuhan untuk menguji algoritma sesuai data yang diinginkan
+// data = "acak" untuk cek data yang acak
+// data = "terurut" untuk cek data yang sudah terurut (base case)
+// data = "terbalik" untuk cek data yang terbalik (worst case)
+
+const data = "acak";
+
 function buatData(n) {
   const data = new Array(n);
-  for (let i = 0; i < n; i++) data[i] = Math.floor(Math.random() * 1000);
+  for (let i = 0; i < n; i++) {
+    if (data === "terurut") {
+      data[i] = Math.floor((i / n) * 101);
+    } else if (data === "terbalik") {
+      data[i] = 100 - Math.floor((i / n) * 101);
+    } else {
+      data[i] = Math.floor(Math.random() * 101);
+    }
+  }
   return data;
 }
 
 // Ukuran masukan yang diuji
-const UKURAN_N = [1000, 5000, 10000, 50000, 100000, 500000, 1000000];
+const UKURAN_N = [100, 250, 500, 1000, 2000, 4000];
 // Berapa kali tiap pengukuran diulang (diambil rata-ratanya)
 const ULANG = 5;
