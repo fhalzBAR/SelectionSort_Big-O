@@ -20,11 +20,18 @@ function versiIteratif(data) {
 }
 
 // Versi REKURSIF (bagi dua supaya kedalaman rekursi hanya log n, aman dari stack overflow)
-function versiRekursif(data, kiri = 0, kanan = data.length - 1) {
-  if (kiri > kanan) return 0;                 // base case: kosong
-  if (kiri === kanan) return data[kiri];      // base case: satu elemen
-  const tengah = Math.floor((kiri + kanan) / 2);
-  return versiRekursif(data, kiri, tengah) + versiRekursif(data, tengah + 1, kanan);
+function versiRekursif(data, i = 0, arr = data.slice()) {
+  if (i >= arr.length - 1) return arr;
+
+  let minIdx = i;
+  for (let j = i + 1; j < arr.length; j++) {
+    if (arr[j] < arr[minIdx]) minIdx = j;
+  }
+  const tmp = arr[i];
+  arr[i] = arr[minIdx];
+  arr[minIdx] = tmp;
+
+  return versiRekursif(data, i + 1, arr);
 }
 
 // Membuat data uji berukuran n. Ganti dengan data dari dataset kalian.
