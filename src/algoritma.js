@@ -6,11 +6,17 @@
 
 // Versi ITERATIF
 function versiIteratif(data) {
-  let total = 0;
-  for (let i = 0; i < data.length; i++) {
-    total += data[i];
+  const arr = data.slice();
+  for (let i = 0; i < arr.length - 1; i++) {
+    let minIdx = i;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[j] < arr[minIdx]) minIdx = j;
+    }
+    const tmp = arr[i];
+    arr[i] = arr[minIdx];
+    arr[minIdx] = tmp;
   }
-  return total;
+  return arr;
 }
 
 // Versi REKURSIF (bagi dua supaya kedalaman rekursi hanya log n, aman dari stack overflow)
