@@ -8,6 +8,7 @@ Mengurutkan Nilai Mahasiswwa dengan Selection Sort Iteratif vs Rekursif.
 
 ## 2. Anggota Kelompok
 | NIM | Nama Lengkap | Kontribusi |
+|---|---|---|
 |108082500030|Faiz Haidar Al Faruqi|---|
 |108082530007|Muhammad Faiz Dwi Riskha Kertanegara|---|
 |108082500008|Raihan Dwi Fatturrahman|---|
@@ -25,7 +26,9 @@ Kolom: Nilai (bilangan bulat `0-100`).
 ## 4. Deskripsi Dua Algoritma
 ### 4.1 Versi Iteratif
 Selection Sort iteratif merupakan algoritma pengurutan yang menggunakan perulangan (looping) untuk mencari nilai terkecil dari bagian array yang belum terurut. Nilai terkecil tersebut kemudian ditukar dengan elemen pada posisi awal bagian yang belum terurut. Proses ini dilakukan secara berulang hingga seluruh data nilai mahasiswa tersusun secara menaik (ascending).
+
 Potongan kode:
+
 function versiIteratif(data) {
   const arr = data.slice();
   for (let i = 0; i < arr.length - 1; i++) {
