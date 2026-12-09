@@ -29,36 +29,16 @@ Selection Sort iteratif merupakan algoritma pengurutan yang menggunakan perulang
 
 Potongan kode:
 
-function versiIteratif(data) {
-  const arr = data.slice();
-  for (let i = 0; i < arr.length - 1; i++) {
-    let minIdx = i;
-    for (let j = i + 1; j < arr.length; j++) {
-      if (arr[j] < arr[minIdx]) minIdx = j;
-    }
-    const tmp = arr[i];
-    arr[i] = arr[minIdx];
-    arr[minIdx] = tmp;
-  }
-  return arr;
-}
+<img width="364" height="261" alt="Screenshot 2026-12-09 141614" src="https://github.com/user-attachments/assets/97652303-b6ae-4679-a173-f230085f9f22" />
+
 
 ### 4.2 Versi Rekursif
 Selection Sort rekursif merupakan algoritma pengurutan yang menggunakan pemanggilan fungsi secara berulang (recursion) untuk mengurutkan data. Cara kerjanya hampir sama dengan versi iteratif, yaitu mencari nilai terkecil dari bagian array yang belum terurut, kemudian menukarnya dengan elemen pada posisi awal. Perbedaannya terletak pada penggunaan pemanggilan fungsi kembali untuk melanjutkan proses pengurutan ke posisi berikutnya.
+
 Potongan kode:
-function versiRekursif(data, i = 0, arr = data.slice()) {
-  if (i >= arr.length - 1) return arr;
 
-  let minIdx = i;
-  for (let j = i + 1; j < arr.length; j++) {
-    if (arr[j] < arr[minIdx]) minIdx = j;
-  }
-  const tmp = arr[i];
-  arr[i] = arr[minIdx];
-  arr[minIdx] = tmp;
+<img width="377" height="267" alt="Screenshot 2026-12-09 141622" src="https://github.com/user-attachments/assets/0805577f-9163-48cc-bcc4-278419050db6" />
 
-  return versiRekursif(data, i + 1, arr);
-}
 
 Base case: Kondisi berhenti terdapat pada pernyataan if (i >= arr.length - 1) return arr;. Artinya, proses rekursi akan berhenti ketika indeks sudah mencapai elemen terakhir karena seluruh data telah selesai diurutkan.
 Recursive case: Kondisi rekursif terjadi ketika indeks belum mencapai elemen terakhir. Fungsi akan mencari nilai terkecil, melakukan pertukaran posisi, kemudian memanggil dirinya sendiri dengan indeks i + 1 untuk melanjutkan pengurutan.
