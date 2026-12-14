@@ -84,10 +84,24 @@ Jelaskan cara mengukur: fungsi yang dipakai (misalnya `performance.now()` / `tim
 Tuliskan langkah perhitungannya (aturan penjumlahan untuk iteratif, metode substitusi untuk rekursif).
 
 ## 9. Analisis Perbandingan
-Bandingkan hasil grafik dengan hasil perhitungan:
-- Apakah bentuk grafik sesuai dengan kelas kompleksitas?
-- Versi mana yang lebih cepat dan kenapa? (overhead pemanggilan fungsi, stack, dll.)
-- Kapan sebaiknya memakai versi iteratif atau rekursif?
+Berdasarkan hasil pengujian dan grafik running time, algoritma Selection Sort versi iteratif dan rekursif menunjukkan pola pertumbuhan waktu eksekusi yang cenderung meningkat seiring bertambahnya jumlah data masukan (n). Hal ini sesuai dengan hasil analisis kompleksitas kedua algoritma yang memiliki kompleksitas waktu **O(n²)**.
+
+### 9.1 Kesesuaian Grafik dengan Kelas Kompleksitas
+Berdasarkan hasil perhitungan, Selection Sort versi iteratif maupun rekursif memiliki kompleksitas waktu O(n²). Hal ini disebabkan oleh proses pencarian nilai terkecil yang dilakukan berulang kali pada bagian array yang belum terurut.
+Hasil pengujian menunjukkan bahwa ketika jumlah data meningkat, waktu eksekusi kedua algoritma juga mengalami peningkatan. Terutama pada ukuran data 1.000 hingga 4.000, terlihat bahwa waktu eksekusi meningkat cukup signifikan. Dengan demikian, bentuk grafik sudah menunjukkan pola pertumbuhan yang sesuai dengan kelas kompleksitas kuadratik (O(n²)).
+Meskipun demikian, terdapat sedikit perbedaan pada ukuran data yang lebih kecil. Hal tersebut dapat dipengaruhi oleh faktor pengukuran, seperti overhead sistem dan ketelitian timer yang digunakan.
+
+### 9.2 Perbandingan Kecepatan Kedua Versi
+Berdasarkan hasil pengujian, Selection Sort versi iteratif secara umum memiliki waktu eksekusi yang lebih cepat dibandingkan versi rekursif, khususnya pada ukuran data yang lebih besar.
+Pada jumlah data 4.000, versi iteratif membutuhkan waktu 17,2200 ms, sedangkan versi rekursif membutuhkan waktu 23,5600 ms. Perbedaan tersebut terjadi karena versi rekursif memiliki overhead tambahan dari pemanggilan fungsi secara berulang (function call). Selain itu, setiap pemanggilan rekursif membutuhkan ruang pada call stack untuk menyimpan informasi pemanggilan fungsi sebelumnya.
+Sementara itu, versi iteratif menggunakan perulangan secara langsung tanpa melakukan pemanggilan fungsi berulang, sehingga penggunaan memorinya lebih efisien.
+Meskipun pada jumlah data 100 versi rekursif sedikit lebih cepat, hasil tersebut tidak menunjukkan bahwa versi rekursif secara keseluruhan lebih unggul. Perbedaan pada ukuran data kecil dapat dipengaruhi oleh variasi pengukuran running time.
+
+### 9.3 Kapan Sebaiknya Menggunakan Versi Iteratif atau Rekursif?
+Pemilihan antara versi iteratif dan rekursif dapat disesuaikan dengan kebutuhan program.
+1. **Versi Iteratif:** Lebih disarankan untuk pengolahan data dalam jumlah besar karena tidak memiliki overhead pemanggilan fungsi rekursif dan menggunakan memori tambahan yang lebih sedikit. Versi ini juga lebih sesuai ketika efisiensi waktu dan penggunaan memori menjadi prioritas.
+2. **Versi Rekursif:** Lebih sesuai digunakan untuk mempelajari konsep rekursi dan memahami penyelesaian masalah melalui pemanggilan fungsi secara berulang. Pendekatan ini juga dapat digunakan ketika suatu permasalahan secara alami lebih mudah dijelaskan atau diselesaikan secara rekursif.
+Berdasarkan hasil pengujian, kelompok kami menyimpulkan bahwa Selection Sort versi iteratif lebih unggul dalam hal waktu eksekusi dan penggunaan memori. Namun, kedua versi tetap memiliki kompleksitas waktu O(n²), sehingga perbedaan utamanya terletak pada overhead implementasi, bukan pada kelas kompleksitas algoritmanya.
 
 ## 10. Referensi
 1. Levitin, A. *Introduction to the Design and Analysis of Algorithms*, 3rd ed.
