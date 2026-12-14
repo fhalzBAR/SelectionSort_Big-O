@@ -106,5 +106,6 @@ Berdasarkan hasil pengujian, kelompok kami menyimpulkan bahwa Selection Sort ver
 ## 10. Referensi
 1. Levitin, A. *Introduction to the Design and Analysis of Algorithms*, 3rd ed.
 2. Neapolitan, R. *Foundations of Algorithms*, 5th ed.
-3. [Sumber dataset]
-4. [Sumber lain]
+3. OpenDSA. (n.d.). *Selection Sort*. OpenDSA Data Structures and Algorithms. https://opendsa.org/OpenDSA/Books/Catalog/html/SelectionSort.html
+4. Mozilla Developer Network (MDN). (n.d.). *Performance: now() method*. https://developer.mozilla.org/en-US/docs/Web/API/Performance/now
+5. Big-O?. *Dataset Simulasi Nilai Mahasiswa*. Data dibangkitkan secara acak oleh program untuk keperluan pengujian algoritma.
