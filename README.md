@@ -23,12 +23,12 @@ Pengguna dapat memilih algoritma yang ingin digunakan melalui aplikasi. Hasil pe
 Dengan adanya fitur ini, pemilik kedai kopi dapat lebih mudah menganalisis transaksi berdasarkan harga satuan produk, sekaligus memahami perbedaan efisiensi antara kedua algoritma pengurutan.
 
 **Dataset:**
-Nama Dataset: Coffee Shop Sales (Maven Roasters).
-Sumber: Kaggle.
-Jumlah data: Menggunakan sampling atau duplikasi data dari dataset asli untuk memenuhi kebutuhan pengujian dengan berbagai ukuran masukan.
-Link: https://www.kaggle.com/datasets/agungpambudi/trends-product-coffee-shop-sales-revenue-dataset
-Kolom utama: unit_price (harga satuan produk).
-Kolom pendukung: transaction_date dan store_location.
+- Nama Dataset: Coffee Shop Sales (Maven Roasters).
+- Sumber: Kaggle.
+- Jumlah data: Menggunakan sampling atau duplikasi data dari dataset asli untuk memenuhi kebutuhan pengujian dengan berbagai ukuran masukan.
+- Kolom utama: unit_price (harga satuan produk).
+- Kolom pendukung: transaction_date dan store_location.
+- Link: https://www.kaggle.com/datasets/agungpambudi/trends-product-coffee-shop-sales-revenue-dataset
 
 ## 4. Deskripsi Dua Algoritma
 ### 4.1 Versi Iteratif
