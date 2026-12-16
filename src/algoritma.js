@@ -17,19 +17,34 @@ function versiIteratif(data) {
   return arr;
 }
 
-// Versi REKURSIF
-function versiRekursif(data, i = 0, arr = data.slice()) {
-  if (i >= arr.length - 1) return arr;
+// Versi REKURSIF: Quick Sort berdasarkan unit_price (ascending)
+function versiRekursif(data, low = 0, high = null, arr = null) {
+  const kerja = arr === null ? data.slice() : arr;
+  const kanan = high === null ? kerja.length - 1 : high;
 
-  let minIdx = i;
-  for (let j = i + 1; j < arr.length; j++) {
-    if (arr[j] < arr[minIdx]) minIdx = j;
+  if (low >= kanan) return kerja;
+
+  const pivot = Number(kerja[kanan].unit_price);
+  let i = low - 1;
+
+  for (let j = low; j < kanan; j++) {
+    if (Number(kerja[j].unit_price) <= pivot) {
+      i++;
+      const tmp = kerja[i];
+      kerja[i] = kerja[j];
+      kerja[j] = tmp;
+    }
   }
-  const tmp = arr[i];
-  arr[i] = arr[minIdx];
-  arr[minIdx] = tmp;
 
-  return versiRekursif(data, i + 1, arr);
+  const tmpPivot = kerja[i + 1];
+  kerja[i + 1] = kerja[kanan];
+  kerja[kanan] = tmpPivot;
+
+  const p = i + 1;
+  versiRekursif(data, low, p - 1, kerja);
+  versiRekursif(data, p + 1, kanan, kerja);
+
+  return kerja;
 }
 
 // Isi data array
