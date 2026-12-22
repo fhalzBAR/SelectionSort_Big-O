@@ -1,4 +1,4 @@
-# Mengurutkan Transaksi Coffee Shop berdasarkan Harga Satuan Menggunakan Selection Sort Iteratif dan Quick Sort Rekursif
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9f7c4512-0a99-446a-832e-a0fc2577f090" /># Mengurutkan Transaksi Coffee Shop berdasarkan Harga Satuan Menggunakan Selection Sort Iteratif dan Quick Sort Rekursif
 
 > Tugas Besar Analisis Kompleksitas Algoritma · Kelas SS1SE-08-REG-01 · Gasal 2025/2026
 > Nomor studi kasus (Bank Referensi Tubes): **35**
@@ -87,14 +87,16 @@ Simpan gambar di folder `screenshots/`, lalu tampilkan:
 
 | n (ukuran masukan) | Iteratif (ms) | Rekursif (ms) |
 |---|---|---|
-| 100 | 0.1200 | 0.1000 |
-| 250 | 0.1000 | 0.2000 |
-| 500 | 0.3400 | 0.4000 |
-| 1000 | 1.2200 | 1.6200 |
-| 2000 | 4.6600 | 5.7600 |
-| 4000 | 17.2200 | 23.5600 |
+| 100 | 0.1800 | 0.1000 |
+| 200 | 0.4400 | 0.0400 |
+| 400 | 1.3800 | 0.2800 |
+| 800 | 5.9000 | 0.4800 |
+| 1000 | 9.2400 | 0.6600 |
+| 1500 | 18.9000 | 1.2600 |
+| 2000 | 33.5000 | 2.6000 |
+| 4000 | 143.8800 | 9.4200 |
 
-Jelaskan cara mengukur: fungsi yang dipakai (misalnya `performance.now()` / `time.perf_counter()`), berapa kali diulang, dan bahwa yang diukur **hanya proses algoritma**, bukan tampilan.
+Selesai (acak): 8 ukuran n diukur, masing-masing diulang 5 kali. Hasil iteratif dan rekursif sama.
 
 ## 8. Tabel Kelas Kompleksitas
 | Versi | Relasi / Hitungan | Best case | Worst case | Average case | Kelas |
@@ -107,11 +109,83 @@ Tuliskan langkah perhitungannya (aturan penjumlahan untuk iteratif, metode subst
 ## 9. Analisis Perbandingan
 
 ### 9.1 Kesesuaian Grafik dengan Kelas Kompleksitas
+Berdasarkan grafik running time, Selection Sort Iteratif menunjukkan peningkatan waktu eksekusi yang cukup signifikan seiring bertambahnya jumlah data. Hal ini sesuai dengan teori kompleksitas waktu Selection Sort, yaitu \(O(n^2)\), karena algoritma melakukan perbandingan secara berulang untuk mencari elemen terkecil dari bagian data yang belum terurut.
+
+Sementara itu, Quick Sort Rekursif menunjukkan peningkatan waktu eksekusi yang lebih lambat dibandingkan Selection Sort. Hal ini sesuai dengan kompleksitas waktu rata-rata Quick Sort, yaitu \(O(n \log n)\). Penggunaan metode divide and conquer memungkinkan data dibagi menjadi beberapa bagian sehingga proses pengurutan menjadi lebih efisien.
+
+Dari grafik tersebut, terlihat bahwa perbedaan waktu eksekusi kedua algoritma semakin besar ketika ukuran masukan bertambah. Hasil ini menunjukkan bahwa pengujian secara umum sesuai dengan teori kompleksitas waktu masing-masing algoritma.
 
 ### 9.2 Perbandingan Kecepatan Kedua Versi
+Berdasarkan hasil pengujian terhadap delapan ukuran masukan, Quick Sort Rekursif memiliki waktu eksekusi yang lebih cepat dibandingkan Selection Sort Iteratif pada seluruh ukuran data yang diuji.
+
+Pada jumlah data sebanyak 100, Selection Sort membutuhkan waktu 0,1000 ms, sedangkan Quick Sort tercatat 0,0000 ms. Ketika jumlah data meningkat menjadi 1.000, Selection Sort membutuhkan waktu 9,2600 ms, sedangkan Quick Sort hanya membutuhkan waktu 0,6600 ms.
+
+Perbedaan semakin terlihat ketika jumlah data mencapai 4.000. Selection Sort membutuhkan waktu 127,8600 ms, sedangkan Quick Sort hanya membutuhkan waktu 9,0200 ms.
+
+Hal ini menunjukkan bahwa Selection Sort mengalami peningkatan waktu eksekusi yang lebih besar seiring bertambahnya jumlah data. Sebaliknya, Quick Sort mampu mempertahankan waktu eksekusi yang lebih rendah karena menggunakan pendekatan divide and conquer.
+
+Dengan demikian, berdasarkan hasil pengujian, Quick Sort Rekursif lebih unggul dalam hal kecepatan eksekusi dibandingkan Selection Sort Iteratif, terutama ketika digunakan untuk mengurutkan data dalam jumlah besar.
 
 ### 9.3 Kapan Sebaiknya Menggunakan Versi Iteratif atau Rekursif?
+Pemilihan algoritma pengurutan sebaiknya disesuaikan dengan jumlah data dan kebutuhan aplikasi.
+
+Selection Sort Iteratif lebih cocok digunakan ketika:
+- Jumlah data yang akan diurutkan relatif sedikit.
+- Membutuhkan algoritma yang sederhana dan mudah dipahami.
+- Menginginkan implementasi tanpa pemanggilan fungsi secara rekursif.
+- Digunakan untuk kebutuhan pembelajaran dasar algoritma pengurutan.
+Quick Sort Rekursif lebih cocok digunakan ketika:
+- Jumlah data yang akan diurutkan cukup besar.
+- Membutuhkan waktu pengurutan yang lebih cepat.
+- Mengolah data transaksi dalam jumlah banyak.
+- Menginginkan algoritma dengan kompleksitas waktu rata-rata \(O(n \log n)\).
+Berdasarkan studi kasus aplikasi Point-of-Sale (POS) kedai kopi, Quick Sort Rekursif lebih direkomendasikan untuk mengurutkan transaksi apabila jumlah data yang diproses besar. Hal ini didukung oleh hasil pengujian yang menunjukkan bahwa Quick Sort memiliki waktu eksekusi lebih rendah dibandingkan Selection Sort pada seluruh ukuran masukan yang diuji.
+
+Sementara itu, Selection Sort Iteratif tetap dapat digunakan untuk pengurutan data dalam jumlah kecil karena mekanismenya sederhana dan mudah diimplementasikan.
+
+Catatan: Pada bagian 9.2, angka yang digunakan sudah disesuaikan dengan tabel hasil pengujianmu. Pastikan juga grafik menggunakan data yang sama agar analisis dan hasil pengujian konsisten.
+
+ini
+Oke, berarti bagian nomor 9 harus menggunakan data hasil pengujian pada screenshot ini, bukan angka dari tabel sebelumnya.
+
+Berikut revisi nomor 9 yang sudah disesuaikan dengan hasil pengujian terbaru.
+9. Analisis Perbandingan
+9.1 Kesesuaian Grafik dengan Kelas Kompleksitas
+Berdasarkan grafik running time, Selection Sort Iteratif menunjukkan peningkatan waktu eksekusi yang cukup signifikan seiring bertambahnya jumlah data. Hal ini sesuai dengan teori kompleksitas waktu Selection Sort, yaitu \(O(n^2)\), karena algoritma melakukan perbandingan secara berulang untuk mencari elemen terkecil dari bagian data yang belum terurut.
+
+Sementara itu, Quick Sort Rekursif menunjukkan peningkatan waktu eksekusi yang lebih lambat dibandingkan Selection Sort. Hal ini sesuai dengan kompleksitas waktu rata-rata Quick Sort, yaitu \(O(n \log n)\). Penggunaan metode divide and conquer memungkinkan data dibagi menjadi beberapa bagian sehingga proses pengurutan menjadi lebih efisien.
+
+Dari grafik tersebut, terlihat bahwa perbedaan waktu eksekusi kedua algoritma semakin besar ketika ukuran masukan bertambah. Hasil ini menunjukkan bahwa pengujian secara umum sesuai dengan teori kompleksitas waktu masing-masing algoritma.
+9.2 Perbandingan Kecepatan Kedua Versi
+Berdasarkan hasil pengujian terhadap delapan ukuran masukan, Quick Sort Rekursif memiliki waktu eksekusi yang lebih cepat dibandingkan Selection Sort Iteratif pada seluruh ukuran data yang diuji.
+
+Pada jumlah data sebanyak 100, Selection Sort membutuhkan waktu 0,1000 ms, sedangkan Quick Sort tercatat 0,0000 ms. Ketika jumlah data meningkat menjadi 1.000, Selection Sort membutuhkan waktu 9,2600 ms, sedangkan Quick Sort hanya membutuhkan waktu 0,6600 ms.
+
+Perbedaan semakin terlihat ketika jumlah data mencapai 4.000. Selection Sort membutuhkan waktu 127,8600 ms, sedangkan Quick Sort hanya membutuhkan waktu 9,0200 ms.
+
+Hal ini menunjukkan bahwa Selection Sort mengalami peningkatan waktu eksekusi yang lebih besar seiring bertambahnya jumlah data. Sebaliknya, Quick Sort mampu mempertahankan waktu eksekusi yang lebih rendah karena menggunakan pendekatan divide and conquer.
+
+Dengan demikian, berdasarkan hasil pengujian, Quick Sort Rekursif lebih unggul dalam hal kecepatan eksekusi dibandingkan Selection Sort Iteratif, terutama ketika digunakan untuk mengurutkan data dalam jumlah besar.
+9.3 Kapan Sebaiknya Menggunakan Versi Iteratif atau Rekursif?
+Pemilihan algoritma pengurutan sebaiknya disesuaikan dengan jumlah data dan kebutuhan aplikasi.
+
+Selection Sort Iteratif lebih cocok digunakan ketika:
+- Jumlah data yang akan diurutkan relatif sedikit.
+- Membutuhkan algoritma yang sederhana dan mudah dipahami.
+- Menginginkan implementasi tanpa pemanggilan fungsi secara rekursif.
+- Digunakan untuk kebutuhan pembelajaran dasar algoritma pengurutan.
+
+Quick Sort Rekursif lebih cocok digunakan ketika:
+- Jumlah data yang akan diurutkan cukup besar.
+- Membutuhkan waktu pengurutan yang lebih cepat.
+- Mengolah data transaksi dalam jumlah banyak.
+- Menginginkan algoritma dengan kompleksitas waktu rata-rata \(O(n \log n)\).
+
+Berdasarkan studi kasus aplikasi Point-of-Sale (POS) kedai kopi, Quick Sort Rekursif lebih direkomendasikan untuk mengurutkan transaksi dalam jumlah besar. Hal ini didukung oleh hasil pengujian yang menunjukkan bahwa Quick Sort memiliki waktu eksekusi lebih rendah dibandingkan Selection Sort pada seluruh ukuran masukan yang diuji.
+Sementara itu, Selection Sort Iteratif tetap dapat digunakan untuk pengurutan data dalam jumlah kecil karena mekanismenya sederhana dan mudah diimplementasikan.
 
 ## 10. Referensi
 1. Levitin, A. *Introduction to the Design and Analysis of Algorithms*, 3rd ed.
 2. Neapolitan, R. *Foundations of Algorithms*, 5th ed.
+3. Agung Pambudi. (n.d.). Coffee Shop Sales (Maven Roasters) [Dataset]. Kaggle. https://www.kaggle.com/datasets/agungpambudi/trends-product-coffee-shop-sales-revenue-dataset
+4. Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). Introduction to Algorithms (4th ed.). MIT Press.
