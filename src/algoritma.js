@@ -2,18 +2,25 @@
 //  Algoritma Selection Sort (Iteratif vs Rekursif)
 // =====================================================================
 
-// Versi ITERATIF
+// Versi ITERATIF: Selection Sort berdasarkan unit_price (ascending)
 function versiIteratif(data) {
   const arr = data.slice();
-  for (let i = 0; i < arr.length - 1; i++) {
+  const n = arr.length;
+
+  for (let i = 0; i < n - 1; i++) {
     let minIdx = i;
-    for (let j = i + 1; j < arr.length; j++) {
-      if (arr[j] < arr[minIdx]) minIdx = j;
+    for (let j = i + 1; j < n; j++) {
+      if (Number(arr[j].unit_price) < Number(arr[minIdx].unit_price)) {
+        minIdx = j;
+      }
     }
-    const tmp = arr[i];
-    arr[i] = arr[minIdx];
-    arr[minIdx] = tmp;
+    if (minIdx !== i) {
+      const tmp = arr[i];
+      arr[i] = arr[minIdx];
+      arr[minIdx] = tmp;
+    }
   }
+
   return arr;
 }
 
