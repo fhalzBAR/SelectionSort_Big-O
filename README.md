@@ -79,13 +79,16 @@ Tuliskan juga kebutuhan instalasi jika memakai Flask, Django, Node.js, dan lain-
 ## 6. Screenshot Aplikasi
 Simpan gambar di folder `screenshots/`, lalu tampilkan:
 
-![Tampilan utama]<img width="1918" height="928" alt="Screenshot 2026-12-23 014612" src="https://github.com/user-attachments/assets/07942b80-e893-4347-86a6-6c9d8757b5ff" />
+Tampilan utama:
+<img width="1918" height="928" alt="Screenshot 2026-12-23 014612" src="https://github.com/user-attachments/assets/07942b80-e893-4347-86a6-6c9d8757b5ff" />
 
-![Hasil pengukuran]<img width="1917" height="932" alt="Screenshot 2026-12-23 014630" src="https://github.com/user-attachments/assets/01de216b-48b4-434a-b406-ece6e4a7bb84" />
+Hasil pengukuran:
+<img width="991" height="922" alt="Hasil Pengukuran Running Time" src="https://github.com/user-attachments/assets/8c39d9c5-e719-42ef-a696-a716c3c8af74" />
+
 
 
 ## 7. Grafik Perbandingan Running Time
-![Grafik running time]<img width="732" height="497" alt="Screenshot 2026-12-23 014630(1)" src="https://github.com/user-attachments/assets/97d3cf3a-a8a9-4328-b818-8a795431a46a" />
+<img width="732" height="497" alt="Screenshot 2026-12-23 014630(1)" src="https://github.com/user-attachments/assets/97d3cf3a-a8a9-4328-b818-8a795431a46a" />
 
 
 | n (ukuran masukan) | Iteratif (ms) | Rekursif (ms) |
