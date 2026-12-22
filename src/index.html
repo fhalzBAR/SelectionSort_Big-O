@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pengukur Running Time · Tubes AKA</title>
+<title>Pengukur Running Time · POS Kedai Kopi</title>
 <style>
 :root{
   /* Satu kolom: kontrol di atas, tabel dan grafik berdampingan, hasil siap salin di bawah */
@@ -15,13 +15,14 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
 main{max-width:1080px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:16px}
 header h1{margin:0 0 4px;font-size:24px;color:var(--navy)}
-header p{margin:0;color:var(--muted);max-width:70ch;line-height:1.5}
+header p{margin:0;color:var(--muted);max-width:72ch;line-height:1.5}
 .box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--navy);color:#fff}
 button.alt{background:#ececf8;color:var(--navy)}
 button:disabled{opacity:.6;cursor:wait}
 button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+input[type="file"]{font:inherit;font-size:13px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
 @media (max-width:800px){.grid{grid-template-columns:1fr}}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
@@ -39,17 +40,17 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
 <body>
 <main>
   <header>
-    <h1>Pengukur Running Time: Iteratif vs Rekursif</h1>
-    <p>Template Tugas Besar Analisis Kompleksitas Algoritma. Ganti algoritma contoh di <code>src/algoritma.js</code> dengan algoritma dari nomor studi kasus kelompokmu, lalu klik <b>Jalankan pengukuran</b>.</p>
+    <h1>Pengukur Running Time: Selection Sort vs Quick Sort</h1>
+    <p>POS Kedai Kopi — mengurutkan transaksi berdasarkan <code>unit_price</code> (memanfaatkan kolom <code>transaction_date</code> dan <code>store_location</code>). Iteratif menggunakan <b>Selection Sort</b> dan rekursif menggunakan <b>Quick Sort</b>.</p>
   </header>
 
   <section class="box">
     <div class="row">
-      <button id="run" type="button">Jalankan pengukuran</button>
+      <button id="run" type="button" disabled>Jalankan pengukuran</button>
       <button id="copy" class="alt" type="button" disabled>Salin tabel (Markdown)</button>
-      <span class="status" id="status" role="status">Algoritma : Selection sort - mengurutkan nilai mahasiswa (O(n²)).</span>
+      <span class="status" id="status" role="status">Memuat dataset transaksi kedai kopi…</span>
     </div>
-    <p class="note">Yang diukur hanya proses algoritma dengan <code>performance.now()</code>, diulang beberapa kali lalu dirata-rata. Data dibuat ulang untuk setiap n, dan dipakai sama untuk kedua versi supaya adil.</p>
+    <p class="note">Yang diukur hanya proses algoritma dengan <code>performance.now()</code>, diulang beberapa kali lalu dirata-rata. Data dibuat ulang untuk setiap <code>n</code>, dan dipakai sama untuk kedua versi supaya adil.</p>
   </section>
 
   <section class="grid">
@@ -61,7 +62,7 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
     </div>
     <div class="box">
       <canvas id="cv" aria-label="Grafik running time"></canvas>
-      <div class="legend"><span style="--c:#2b2a8f">Iteratif</span><span style="--c:#c00000">Rekursif</span></div>
+      <div class="legend"><span style="--c:#2b2a8f">Iteratif (Selection Sort)</span><span style="--c:#c00000">Rekursif (Quick Sort)</span></div>
     </div>
   </section>
 
@@ -78,6 +79,25 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
   "use strict";
   const $ = id => document.getElementById(id);
   let hasil = [];
+
+  async function muatCSVotomatis() {
+    const kandidat = ["./coffee-shop-sales-revenue.csv", "./coffee-shop-sales-revenue_3.csv"];
+    for (const url of kandidat) {
+      try {
+        if(typeof importDatasetDariURL === "function"){
+          const jumlah = await importDatasetDariURL(url);
+          if (jumlah > 0) {
+            $("run").disabled = false;
+            $("status").textContent = `Dataset dimuat dari ${url} (${jumlah.toLocaleString("id-ID")} transaksi). Mode: ${TIPE_DATA}.`;
+            return;
+          }
+        }
+      } catch (_) {
+        
+      }
+    }
+    $("status").textContent = `CSV belum termuat otomatis (pakai Live Server atau pilih file CSV). Data cadangan aktif · Mode: ${TIPE_DATA}.`;
+  }
 
   function ukur(fn, data) {
     let total = 0;
@@ -131,7 +151,7 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
     if (!Array.isArray(a) || !Array.isArray(b)) return a === b;
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; i++) {
-      if (a[i] !== b[i]) return false;
+      if (Number(a[i].unit_price) !== Number(b[i].unit_price)) return false;
     }
     return true;
   }
@@ -139,7 +159,7 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
   $("run").onclick = async () => {
     $("run").disabled = true; $("copy").disabled = true; hasil = [];
     for (const n of UKURAN_N) {
-      $("status").textContent = `Mengukur n = ${n.toLocaleString("id-ID")}…`;
+      $("status").textContent = `Mengukur n = ${n.toLocaleString("id-ID")} (${TIPE_DATA})…`;
       await new Promise(r => setTimeout(r, 30));
       const data = buatData(n);
       if (!arraySama(versiIteratif(data), versiRekursif(data))) {
@@ -147,19 +167,20 @@ pre{background:#1e1e3f;color:#e8e8ff;border-radius:10px;padding:12px;font-family
         $("run").disabled = false;
         return;
       }
-      try { 
-        hasil.push({ n, it: ukur(versiIteratif, data), rek: ukur(versiRekursif, data) }); 
-      } catch (e) { 
-        $("status").textContent = `Gagal pada n = ${n}: ${e.message}. Rekursi terlalu dalam? Kurangi n atau ubah rekursinya.`; 
-        break; 
+      try {
+        hasil.push({ n, it: ukur(versiIteratif, data), rek: ukur(versiRekursif, data) });
+      } catch (e) {
+        $("status").textContent = `Gagal pada n = ${n}: ${e.message}. Rekursi terlalu dalam? Kurangi n atau ubah rekursinya.`;
+        break;
       }
       tampil();
     }
-    $("status").textContent = `Selesai: ${hasil.length} ukuran n diukur, masing-masing diulang ${ULANG} kali. Hasil iteratif dan rekursif sama ✓`;
+    $("status").textContent = `Selesai (${TIPE_DATA}): ${hasil.length} ukuran n diukur, masing-masing diulang ${ULANG} kali. Hasil iteratif dan rekursif sama ✓`;
     $("run").disabled = false; $("copy").disabled = !hasil.length;
   };
   $("copy").onclick = () => navigator.clipboard.writeText($("md").textContent).then(() => $("status").textContent = "Tabel tersalin. Tempel di README bagian 7.", () => $("status").textContent = "Tidak bisa menyalin otomatis. Blok teks di kotak bawah lalu salin manual.");
   window.addEventListener("resize", gambar);
+  muatCSVotomatis();
 })();
 </script>
 </body>
