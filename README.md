@@ -7,12 +7,12 @@
 Implementasi Fitur Pengurutan Transaksi berdasarkan Harga Satuan pada Aplikasi Point-of-Sale (POS) Kedai Kopi Menggunakan Algoritma Selection Sort Iteratif dan Quick Sort Rekursif.
 
 ## 2. Anggota Kelompok
-| NIM | Nama Lengkap | Kontribusi |
-|---|---|---|
-|108082500030|Faiz Haidar Al Faruqi|---|
-|108082530007|Muhammad Faiz Dwi Riskha Kertanegara|---|
-|108082500008|Raihan Dwi Fatturrahman|---|
-|108082500032|Moch Hazzel Saputra Yachya|---|
+|     NIM    |            Nama Lengkap            | Kontribusi |
+|------------|------------------------------------|------------|
+|108082500030|Faiz Haidar Al Faruqi               |------------|
+|108082530007|Muhammad Faiz Dwi Riskha Kertanegara|------------|
+|108082500008|Raihan Dwi Fatturrahman             |------------|
+|108082500032|Moch Hazzel Saputra Yachya          |------------|
 
 ## 3. Deskripsi Studi Kasus
 Program ini dibuat untuk mengimplementasikan fitur pengurutan daftar transaksi berdasarkan harga satuan produk (unit_price) pada aplikasi Point-of-Sale (POS) kedai kopi. Pengurutan dilakukan secara menaik (ascending), mulai dari harga produk termurah hingga termahal.
@@ -68,13 +68,13 @@ Studi kasus transaksi kedai kopi dipilih karena harga satuan produk merupakan da
 Melalui perbandingan ini, kelompok kami dapat menganalisis perbedaan kompleksitas waktu, jumlah perbandingan, serta performa kedua algoritma pada kondisi data yang berbeda.
 
 ## 5. Cara Menjalankan Aplikasi
+Aplikasi ini dibuat menggunakan HTML dan JavaScript murni sehingga tidak memerlukan instalasi tambahan (seperti Node.js, Python, atau database).
+
+*Clone* atau unduh repositori ini:
 ```bash
-# contoh untuk HTML/JS murni
-git clone https://github.com/[username]/[nama-repo].git
-cd [nama-repo]/src
-# buka index.html di browser (atau pakai ekstensi Live Server di VS Code)
+git clone https://github.com/fhalzBAR/SelectionSort_Big-O.git
+cd SelectionSort_Big-O/src
 ```
-Tuliskan juga kebutuhan instalasi jika memakai Flask, Django, Node.js, dan lain-lain.
 
 ## 6. Screenshot Aplikasi
 Simpan gambar di folder `screenshots/`, lalu tampilkan:
@@ -92,25 +92,27 @@ Hasil pengukuran:
 
 
 | n (ukuran masukan) | Iteratif (ms) | Rekursif (ms) |
-|---|---|---|
-| 100 | 0.1800 | 0.1000 |
-| 200 | 0.4400 | 0.0400 |
-| 400 | 1.3800 | 0.2800 |
-| 800 | 5.9000 | 0.4800 |
-| 1000 | 9.2400 | 0.6600 |
-| 1500 | 18.9000 | 1.2600 |
-| 2000 | 33.5000 | 2.6000 |
-| 4000 | 143.8800 | 9.4200 |
+|--------------------|---------------|---------------|
+|         100        |     0.1800    |    0.1000     |
+|         200        |     0.4400    |    0.0400     |
+|         400        |     1.3800    |    0.2800     |
+|         800        |     5.9000    |    0.4800     |
+|        1000        |     9.2400    |    0.6600     |
+|        1500        |    18.9000    |    1.2600     |
+|        2000        |    33.5000    |    2.6000     |
+|        4000        |   143.8800    |    9.4200     |
 
 Selesai (acak): 8 ukuran n diukur, masing-masing diulang 5 kali. Hasil iteratif dan rekursif sama.
 
 ## 8. Tabel Kelas Kompleksitas
-| Versi | Relasi / Hitungan | Best case | Worst case | Average case | Kelas |
-|---|---|---|---|---|---|
-| Iteratif | T(n) = … | | | | O(…) |
-| Rekursif | T(n) = … | | | | O(…) |
+|   Versi  |                        Relasi / Hitungan                             |  Best case | Worst case | Average case | Kelas  |
+|----------|----------------------------------------------------------------------|------------|------------|--------------|--------|
+| Iteratif |                     T(n) = (1/2)n^2 + (5/2)n - 2                     |   O(n^2)   |   O(n^2)   |    O(n^2)    | O(n^2) |
+| Rekursif | Best/Average Case: T(n) = 2T(n/2) + n dan Worst Case: T(n) = T(n -1) | O(n log n) |   O(n^2)   |  O(n log n)  | O(n^2) |
 
 Tuliskan langkah perhitungannya (aturan penjumlahan untuk iteratif, metode substitusi untuk rekursif).
+[Langkah perhitungan Versi Iteraif](screenshots/Analisis-Kertas-Iteratif.png)
+[Langkah perhitungan Versi Rekursif](screenshots/Analisis-Kertas-Rekursif.png)
 
 ## 9. Analisis Perbandingan
 
