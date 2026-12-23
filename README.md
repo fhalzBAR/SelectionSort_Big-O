@@ -132,11 +132,11 @@ cd SelectionSort_Big-O/src
 
 ## 6. Screenshot Aplikasi
 Simpan gambar di folder `screenshots/`, lalu tampilkan:
-![Tampilan utama](screenshots/Tampilan-Utama.png)
-![Hasil pengukuran](screenshots/Hasil-Pengukuran-Running-Time.png)
+[Tampilan utama](screenshots/Tampilan-Utama.png)
+[Hasil pengukuran](screenshots/Hasil-Pengukuran-Running-Time.png)
 
 ## 7. Grafik Perbandingan Running Time
-![Grafik running time](screenshots/%20Grafik-Perbandingan-Running-Time.png)
+[Grafik running time](screenshots/%20Grafik-Perbandingan-Running-Time.png)
 
 | n (ukuran masukan) | Iteratif (ms) | Rekursif (ms) |
 |--------------------|---------------|---------------|
