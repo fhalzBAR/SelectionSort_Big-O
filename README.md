@@ -7,12 +7,12 @@
 Implementasi Fitur Pengurutan Transaksi berdasarkan Harga Satuan pada Aplikasi Point-of-Sale (POS) Kedai Kopi Menggunakan Algoritma Selection Sort Iteratif dan Quick Sort Rekursif.
 
 ## 2. Anggota Kelompok
-|     NIM    |            Nama Lengkap            | Kontribusi |
-|------------|------------------------------------|------------|
-|108082500030|Faiz Haidar Al Faruqi               |------------|
-|108082530007|Muhammad Faiz Dwi Riskha Kertanegara|------------|
-|108082500008|Raihan Dwi Fatturrahman             |------------|
-|108082500032|Moch Hazzel Saputra Yachya          |------------|
+| NIM          | Nama Lengkap                         | Kontribusi                       |
+|--------------|--------------------------------------|----------------------------------|
+| 108082500030 | Faiz Haidar Al Faruqi                | Mengisi laporan README           |
+| 108082530007 | Muhammad Faiz Dwi Riskha Kertanegara | Analisis perhitungan kertas      |
+| 108082500008 | Raihan Dwi Fatturrahman              | Implementasi algoritma iteratif  |
+| 108082500032 | Moch Hazzel Saputra Yachya           | Implementasi algoritma rekursif  |
 
 ## 3. Deskripsi Studi Kasus
 Program ini dibuat untuk mengimplementasikan fitur pengurutan daftar transaksi berdasarkan harga satuan produk (unit_price) pada aplikasi Point-of-Sale (POS) kedai kopi. Pengurutan dilakukan secara menaik (ascending), mulai dari harga produk termurah hingga termahal.
@@ -42,6 +42,29 @@ Cara kerja algoritma:
 - Mengulangi proses hingga seluruh data selesai diurutkan.
 
 Potongan kode:
+```javascript
+// Versi ITERATIF: Selection Sort berdasarkan unit_price (ascending)
+function versiIteratif(data) {
+  const arr = data.slice();
+  const n = arr.length;
+
+  for (let i = 0; i < n - 1; i++) {
+    let minIdx = i;
+    for (let j = i + 1; j < n; j++) {
+      if (Number(arr[j].unit_price) < Number(arr[minIdx].unit_price)) {
+        minIdx = j;
+      }
+    }
+    if (minIdx !== i) {
+      const tmp = arr[i];
+      arr[i] = arr[minIdx];
+      arr[minIdx] = tmp;
+    }
+  }
+
+  return arr;
+}
+```
 
 ### 4.2 Versi Rekursif
 Quick Sort merupakan algoritma pengurutan yang menggunakan pendekatan divide and conquer, yaitu membagi data menjadi beberapa bagian berdasarkan sebuah elemen yang disebut pivot.
@@ -56,6 +79,37 @@ Cara kerja algoritma:
 - Menghentikan proses ketika bagian data tidak dapat dibagi lagi.
 
 Potongan kode:
+```javascript
+// Versi REKURSIF: Quick Sort berdasarkan unit_price (ascending)
+function versiRekursif(data, low = 0, high = null, arr = null) {
+  const kerja = arr === null ? data.slice() : arr;
+  const kanan = high === null ? kerja.length - 1 : high;
+
+  if (low >= kanan) return kerja;
+
+  const pivot = Number(kerja[kanan].unit_price);
+  let i = low - 1;
+
+  for (let j = low; j < kanan; j++) {
+    if (Number(kerja[j].unit_price) <= pivot) {
+      i++;
+      const tmp = kerja[i];
+      kerja[i] = kerja[j];
+      kerja[j] = tmp;
+    }
+  }
+
+  const tmpPivot = kerja[i + 1];
+  kerja[i + 1] = kerja[kanan];
+  kerja[kanan] = tmpPivot;
+
+  const p = i + 1;
+  versiRekursif(data, low, p - 1, kerja);
+  versiRekursif(data, p + 1, kanan, kerja);
+
+  return kerja;
+}
+```
 
 ### 4.3 Alasan Pemilihan
 Selection Sort dan Quick Sort dipilih karena keduanya memiliki karakteristik kompleksitas yang berbeda sehingga menarik untuk dibandingkan dalam pengujian kinerja algoritma.
@@ -78,18 +132,11 @@ cd SelectionSort_Big-O/src
 
 ## 6. Screenshot Aplikasi
 Simpan gambar di folder `screenshots/`, lalu tampilkan:
-
-Tampilan utama:
-<img width="1918" height="928" alt="Screenshot 2026-12-23 014612" src="https://github.com/user-attachments/assets/07942b80-e893-4347-86a6-6c9d8757b5ff" />
-
-Hasil pengukuran:
-<img width="991" height="922" alt="Hasil Pengukuran Running Time" src="https://github.com/user-attachments/assets/8c39d9c5-e719-42ef-a696-a716c3c8af74" />
-
-
+![Tampilan utama](screenshots/Tampilan-Utama.png)
+![Hasil pengukuran](screenshots/Hasil-Pengukuran-Running-Time.png)
 
 ## 7. Grafik Perbandingan Running Time
-<img width="732" height="497" alt="Screenshot 2026-12-23 014630(1)" src="https://github.com/user-attachments/assets/97d3cf3a-a8a9-4328-b818-8a795431a46a" />
-
+![Grafik running time](screenshots/%20Grafik-Perbandingan-Running-Time.png)
 
 | n (ukuran masukan) | Iteratif (ms) | Rekursif (ms) |
 |--------------------|---------------|---------------|
