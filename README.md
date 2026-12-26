@@ -136,7 +136,7 @@ Simpan gambar di folder `screenshots/`, lalu tampilkan:
 [Hasil pengukuran](screenshots/Hasil-Pengukuran-Running-Time.png)
 
 ## 7. Grafik Perbandingan Running Time
-[Grafik running time](screenshots/%20Grafik-Perbandingan-Running-Time.png)
+[Grafik running time](screenshots/Grafik-Perbandingan-Running-Time.png)
 
 | n (ukuran masukan) | Iteratif (ms) | Rekursif (ms) |
 |--------------------|---------------|---------------|
